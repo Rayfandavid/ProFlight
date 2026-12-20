@@ -100,7 +100,12 @@ class Handler(SimpleHTTPRequestHandler):
         except (ValueError, TypeError, KeyError, UnicodeDecodeError):
             self.json_response(400, {"error": "Invalid demo order."})
             return
-        origin = f"http://127.0.0.1:{self.server.server_port}"
+        origin = os.environ.get("PROFLIGHT_SITE_URL", "").rstrip("/")
+        if not origin and os.environ.get("VERCEL_URL"):
+            host = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL") if os.environ.get("VERCEL_ENV") == "production" else None
+            origin = "https://" + (host or os.environ["VERCEL_URL"])
+        if not origin:
+            origin = f"http://127.0.0.1:{self.server.server_port}"
         payload = {
             "mode": "payment",
             "success_url": origin + "/?checkout=complete#catalog",

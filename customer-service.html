@@ -24,6 +24,7 @@
     </div>
     <div class="service-form-wrap">
       <p class="service-success" role="status" hidden>Your inquiry has been submitted. Thank you for getting in touch.</p>
+      <p class="service-success" id="service-unavailable" role="status" hidden>Inquiry delivery is unavailable in this hosted prototype. Please try again later.</p>
       <form class="service-form" action="/api/inquiries" method="post">
         <h2>Price inquiry</h2>
         <label>Your name <input name="name" autocomplete="name" maxlength="100" required></label>
@@ -44,6 +45,9 @@
   <script>
     if (new URLSearchParams(location.search).get('sent') === '1') {
       document.querySelector('.service-success').hidden = false;
+    }
+    if (new URLSearchParams(location.search).get('unavailable') === '1') {
+      document.querySelector('#service-unavailable').hidden = false;
     }
   </script>
 </body>

@@ -1,0 +1,8 @@
+.a0proj/
+.claude/
+.inquiries/
+.git/
+dist/
+public/
+__pycache__/
+references/
