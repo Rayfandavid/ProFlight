@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191c17">
+  <title>Customer service | ProFlight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=smooth-motion">
+  <link rel="stylesheet" href="assets/css/customer-service.css">
+</head>
+<body class="service-page">
+  <header class="service-header">
+    <a class="wordmark" href="index.html">PROFLIGHT<span>&reg;</span></a>
+    <a class="service-back" href="index.html#catalog">&larr; Back to catalog</a>
+  </header>
+  <main class="service-layout">
+    <div class="service-intro">
+      <p class="kicker">ProFlight / Customer service</p>
+      <h1>Ask about <em>pricing.</em></h1>
+      <p>Interested in an item from the ride catalog? Send your question and include the product you have in mind.</p>
+    </div>
+    <div class="service-form-wrap">
+      <p class="service-success" role="status" hidden>Your inquiry has been submitted. Thank you for getting in touch.</p>
+      <form class="service-form" action="/api/inquiries" method="post">
+        <h2>Price inquiry</h2>
+        <label>Your name <input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email address <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Product category
+          <select name="category" required>
+            <option value="">Select a category</option>
+            <option>Protection</option><option>Cockpit</option><option>Wheels</option>
+            <option>Apparel</option><option>Pedals</option><option>Hydration</option><option>Other</option>
+          </select>
+        </label>
+        <label>Product name or reference <input name="product" maxlength="160" required></label>
+        <label>Your question <textarea name="question" rows="5" maxlength="3000" required placeholder="What would you like to know about the price?"></textarea></label>
+        <button class="product-browse" type="submit">Submit inquiry <span aria-hidden="true">&rarr;</span></button>
+      </form>
+    </div>
+  </main>
+  <script>
+    if (new URLSearchParams(location.search).get('sent') === '1') {
+      document.querySelector('.service-success').hidden = false;
+    }
+  </script>
+</body>
+</html>

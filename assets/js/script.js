@@ -75,53 +75,14 @@ chapterButtons.forEach((button) => {
   });
 });
 
-const revealItems = document.querySelectorAll('[data-reveal]');
-
-// Scrolling adds speed to the statement's continuous horizontal marquee.
-const rideStatement = document.querySelector('.statement');
-if (!reduceMotion && rideStatement) {
-  let speedFrame = 0;
-  let lastScrollY = window.scrollY;
-  let lastScrollAt = performance.now();
-  let scrollSpeed = 1;
-  let scrollVelocity = 0;
-
-  const updateRideSpeed = (now) => {
-    const sinceScroll = now - lastScrollAt;
-    const targetSpeed = sinceScroll < 120 ? Math.min(4.5, 1 + Math.abs(scrollVelocity) / 650) : 1;
-    scrollSpeed += (targetSpeed - scrollSpeed) * 0.12;
-    if (Math.abs(targetSpeed - scrollSpeed) < 0.015) scrollSpeed = targetSpeed;
-
-    rideStatement.style.setProperty('--ride-duration', `${24 / scrollSpeed}s`);
-
-    if (sinceScroll < 120 || scrollSpeed !== 1) {
-      speedFrame = window.requestAnimationFrame(updateRideSpeed);
-    } else {
-      speedFrame = 0;
-    }
-  };
-
-  window.addEventListener('scroll', () => {
-    const now = performance.now();
-    const elapsed = Math.max(16, now - lastScrollAt);
-    const delta = window.scrollY - lastScrollY;
-    scrollVelocity = delta / elapsed * 1000;
-    lastScrollY = window.scrollY;
-    lastScrollAt = now;
-    if (!speedFrame) speedFrame = window.requestAnimationFrame(updateRideSpeed);
-  }, { passive: true });
+const statement = document.querySelector('.statement');
+if (statement && !reduceMotion && 'IntersectionObserver' in window) {
+  statement.classList.add('marquee-ready');
+  const statementObserver = new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    statement.classList.add('marquee-started');
+    observer.disconnect();
+  }, { threshold: 0.15 });
+  statementObserver.observe(statement);
 }
 
-if (!reduceMotion && 'IntersectionObserver' in window && revealItems.length) {
-  document.documentElement.classList.add('motion-ready');
-
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.14, rootMargin: '0px 0px -36px 0px' });
-
-  revealItems.forEach((item) => revealObserver.observe(item));
-}

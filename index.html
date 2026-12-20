@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=statement-loop-3">
+  <link rel="stylesheet" href="assets/css/style.css?v=slow-reveal">
+  <link rel="stylesheet" href="assets/css/catalog.css">
+  <link rel="stylesheet" href="assets/css/assistant.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,6 +20,7 @@
     <nav aria-label="Main navigation">
       <a href="#design">The design</a>
       <a href="#details">Details</a>
+      <a href="#catalog">Catalog</a>
       <a href="#questions">Questions</a>
     </nav>
     <a class="header-link" href="#details">Discover the X7 <span aria-hidden="true">â†—</span></a>
@@ -30,10 +33,6 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-mark"></span> ProFlight X7 Â· Road helmet concept</p>
         <h1 id="hero-title">MADE FOR<br>THE <em>LONG WAY.</em></h1>
-        <div class="hero-bottom">
-          <p>A quieter kind of performance.<br>A considered study in form, focus and the open road.</p>
-          <a class="round-link" href="#design" aria-label="Explore the design"><span aria-hidden="true">â†“</span></a>
-        </div>
       </div>
       <p class="hero-index">01 <span>/</span> 04</p>
     </section>
@@ -41,9 +40,25 @@
     <section class="intro" id="design" aria-labelledby="design-heading">
       <p class="kicker section-wrap">A study in restraint <span>&mdash;</span> 01</p>
       <div class="intro-content section-wrap">
-        <h2 id="design-heading">Less noise.<br><em>More road.</em></h2>
+        <h2 id="design-heading" class="masked-heading masked-heading--video" aria-label="Less noise. More road.">
+          <svg class="masked-heading__art" viewBox="0 0 1000 390" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="heading-letter-mask">
+                <text x="4" y="174" textLength="988" lengthAdjust="spacingAndGlyphs">Less noise.</text>
+                <text x="4" y="368" textLength="988" lengthAdjust="spacingAndGlyphs">More road.</text>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#heading-letter-mask)">
+              <image href="assets/images/ride-suit.jpg" width="1000" height="390" preserveAspectRatio="xMidYMid slice" />
+              <foreignObject x="0" y="0" width="1000" height="390">
+                <video xmlns="http://www.w3.org/1999/xhtml" class="masked-heading__video" muted="" loop="" playsinline="" preload="none">
+                  <source src="assets/videos/road-cycling.mp4" type="video/mp4">
+                </video>
+              </foreignObject>
+            </g>
+          </svg>
+        </h2>
         <div class="intro-aside">
-          <p>The X7 is a design direction for riders who value the details as much as the distance. A clean silhouette, purposeful lines and nothing added without a reason.</p>
           <a class="underlined-link" href="#details">Explore the thinking <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -131,21 +146,129 @@
       </div>
     </section>
 
-    <section class="closing">
-      <img class="closing-photo" src="https://images.pexels.com/photos/19431247/pexels-photo-19431247/free-photo-of-a-man-riding-a-bike-on-a-road.jpeg?auto=compress&amp;dpr=1&amp;h=1600&amp;w=2400" alt="Road cyclist riding outdoors in a helmet" loading="lazy" decoding="async">
-      <div class="closing-shade" aria-hidden="true"></div>
-      <p class="kicker">ProFlight X7 <span>â€”</span> A road helmet concept</p>
-      <h2 data-reveal>See you<br><em>out there.</em></h2>
-      <a class="closing-link" href="#top">Back to the beginning <span aria-hidden="true">â†‘</span></a>
+    <section class="catalog-section section-wrap" id="catalog" aria-labelledby="catalog-heading">
+      <p class="kicker">Ride collection / 04</p>
+      <div class="catalog-intro">
+        <h2 id="catalog-heading">The ride <em>catalog.</em></h2>
+        <p>Explore the equipment behind the ride. Select a category to browse its collection.</p>
+      </div>
+      <div class="catalog-accordion" aria-label="Product categories"></div>
+      <div class="catalog-browser" id="catalog-browser">
+        <div class="catalog-toolbar">
+          <div>
+            <p class="kicker">Collection index</p>
+            <h3 id="catalog-category" tabindex="-1">All products</h3>
+          </div>
+          <label class="catalog-search">Search catalog
+            <input type="search" id="catalog-search" placeholder="Search items or categories">
+          </label>
+        </div>
+        <button type="button" class="catalog-reset" hidden>View all products</button>
+        <p class="catalog-results" aria-live="polite"></p>
+        <div class="catalog-grid"></div>
+        <p class="catalog-disclaimer">Concept collection · Photography is for visual reference.</p>
+      </div>
+    </section>
+    <section class="tile-closing" aria-labelledby="ride-kit-title">
+      <div class="tile-copy">
+        <p class="kicker">ProFlight X7 <span aria-hidden="true"> / </span> Ride culture</p>
+        <h2 id="ride-kit-title">Anything you<br><em>need.</em></h2>
+        <p class="tile-description">The details that come along for the ride. From the cockpit to the pedals, explore the essentials of life on two wheels.</p>
+        <a class="closing-link" href="#top">Back to the beginning <span aria-hidden="true">&#8593;</span></a>
+      </div>
+      <div class="tile-window" aria-label="Cycling equipment photography">
+        <div class="tile-wall">
+          <div class="tile-column">
+            <div class="tile-track">
+              <div class="tile-set">
+                <figure class="ride-tile"><img src="assets/images/tile-handlebars.jpg" alt="Bicycle handlebars" loading="lazy"><figcaption>01 / Cockpit</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/tile-wheel.jpg" alt="Bicycle wheel in low light" loading="lazy"><figcaption>02 / Wheels</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/ride-suit.jpg" alt="Cyclist in a long-sleeve cycling kit" loading="lazy"><figcaption>07 / Race suit</figcaption></figure>
+              </div>
+              <div class="tile-set" aria-hidden="true">
+                <figure class="ride-tile"><img src="assets/images/tile-handlebars.jpg" alt="" loading="lazy"><figcaption>01 / Cockpit</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/tile-wheel.jpg" alt="" loading="lazy"><figcaption>02 / Wheels</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/ride-suit.jpg" alt="" loading="lazy"><figcaption>07 / Race suit</figcaption></figure>
+              </div>
+            </div>
+          </div>
+          <div class="tile-column">
+            <div class="tile-track">
+              <div class="tile-set">
+                <figure class="ride-tile"><img src="assets/images/tile-bottle.jpg" alt="Water bottles mounted on a bicycle frame" loading="lazy"><figcaption>03 / Hydration</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/tile-shoes.jpg" alt="Cycling shoe on a pedal" loading="lazy"><figcaption>04 / Footwear</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/ride-handlebar.jpg" alt="Close-up of bicycle handlebars" loading="lazy"><figcaption>09 / Handlebar detail</figcaption></figure>
+              </div>
+              <div class="tile-set" aria-hidden="true">
+                <figure class="ride-tile"><img src="assets/images/tile-bottle.jpg" alt="" loading="lazy"><figcaption>03 / Hydration</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/tile-shoes.jpg" alt="" loading="lazy"><figcaption>04 / Footwear</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/ride-handlebar.jpg" alt="" loading="lazy"><figcaption>09 / Handlebar detail</figcaption></figure>
+              </div>
+            </div>
+          </div>
+          <div class="tile-column">
+            <div class="tile-track">
+              <div class="tile-set">
+                <figure class="ride-tile"><img src="assets/images/tile-pedal.jpg" alt="Cyclist's shoe on a racing bicycle pedal" loading="lazy"><figcaption>05 / Pedals</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/helmet-pexels.jpg" alt="Black and white cycling helmet" loading="lazy"><figcaption>06 / Protection</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/ride-kit-detail.jpg" alt="Cyclist wearing a clipless cycling shoe" loading="lazy"><figcaption>10 / Ride kit</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/ride-pedal.jpg" alt="Close-up of a bicycle pedal" loading="lazy"><figcaption>08 / Pedal detail</figcaption></figure>
+              </div>
+              <div class="tile-set" aria-hidden="true">
+                <figure class="ride-tile"><img src="assets/images/tile-pedal.jpg" alt="" loading="lazy"><figcaption>05 / Pedals</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/helmet-pexels.jpg" alt="" loading="lazy"><figcaption>06 / Protection</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/ride-kit-detail.jpg" alt="" loading="lazy"><figcaption>10 / Ride kit</figcaption></figure>
+                <figure class="ride-tile"><img src="assets/images/ride-pedal.jpg" alt="" loading="lazy"><figcaption>08 / Pedal detail</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
+    <p class="photo-credit">Cycling footage by <a href="https://www.pexels.com/video/three-cyclists-on-road-5790072/" target="_blank" rel="noreferrer">Pavel Danilyuk on Pexels</a>.</p>
     <a class="wordmark" href="#top">PROFLIGHT<span>Â®</span></a>
     <p>Independent concept presentation Â· Product details not yet confirmed.</p>
-    <p class="photo-credit">Photography: helmet reference via <a href="https://www.pexels.com/photo/white-and-black-poc-helmet-19351991/" target="_blank" rel="noreferrer">Pexels</a>; closing ride by <a href="https://www.pexels.com/photo/a-man-riding-a-bike-on-a-road-19431247/" target="_blank" rel="noreferrer">Jonathan Borba / Pexels</a>.</p>
+    <p class="photo-credit">Photography via Pexels · <a href="https://www.pexels.com/photo/white-and-black-poc-helmet-19351991/" target="_blank" rel="noreferrer">Helmet</a> · <a href="https://www.pexels.com/photo/close-up-of-bicycle-handlebars-on-pavement-29026608/" target="_blank" rel="noreferrer">Cockpit</a> · <a href="https://www.pexels.com/photo/a-close-up-of-a-bicycle-in-the-dark-18586205/" target="_blank" rel="noreferrer">Wheels</a> · <a href="https://www.pexels.com/photo/bottle-on-a-bicycle-frame-25907390/" target="_blank" rel="noreferrer">Bottles</a> · <a href="https://www.pexels.com/photo/close-up-shot-of-a-person-wearing-a-dirty-five-ten-bike-shoe-9596282/" target="_blank" rel="noreferrer">Footwear</a> · <a href="https://www.pexels.com/photo/close-up-of-cyclist-s-shoe-on-racing-bicycle-34663453/" target="_blank" rel="noreferrer">Pedals</a>.</p>
+    <p class="photo-credit">Additional photography via Pexels: <a href="https://www.pexels.com/photo/a-cyclist-in-black-long-sleeve-jersey-and-cycling-shorts-5836913/" target="_blank" rel="noreferrer">Cycling suit</a> / <a href="https://www.pexels.com/photo/selective-focus-photography-of-bike-pedal-1835896/" target="_blank" rel="noreferrer">Pedal</a> / <a href="https://www.pexels.com/photo/black-bicycle-handle-bar-in-close-up-photography-12168049/" target="_blank" rel="noreferrer">Handlebar</a> / <a href="https://www.pexels.com/photo/a-cyclist-wearing-a-clipless-shoe-5836914/" target="_blank" rel="noreferrer">Cycling shoe</a>.</p>
     <span>Â© <span id="year">2026</span> ProFlight</span>
+    <p class="photo-credit">Protection references · <a href="https://zszbace.com/products/extended-mtb-knee-and-shin-guards" target="_blank" rel="noreferrer">Zszbace knee and shin guards</a> · <a href="https://www.pexels.com/photo/a-person-wearing-elbow-pads-and-knee-pads-8464560/" target="_blank" rel="noreferrer">Elbow pads by Kampus Production</a> · <a href="https://www.pexels.com/photo/close-up-of-a-hand-in-a-glove-11715049/" target="_blank" rel="noreferrer">Cycling gloves on Pexels</a>.</p>
+    <p class="photo-credit">Prototype website for David’s portfolio.</p>
   </footer>
-  <script src="assets/js/script.js" defer></script>
+  <div class="assistant-widget" id="product-assistant">
+    <section class="assistant-panel" id="assistant-panel" role="dialog" aria-labelledby="assistant-title" hidden>
+      <header class="assistant-header">
+        <div><span class="assistant-eyebrow">PROFLIGHT / GUIDE</span><h2 id="assistant-title">Ask ProFlight</h2></div>
+        <button type="button" class="assistant-close" aria-label="Close assistant">&times;</button>
+      </header>
+      <div class="assistant-messages" role="log" aria-live="polite" aria-label="Conversation">
+        <p class="assistant-message">Ask me about the X7 or the cycling catalog.</p>
+      </div>
+      <div class="assistant-suggestions">
+        <button type="button">Tell me about the X7</button>
+        <button type="button">What is in the catalog?</button>
+      </div>
+      <form class="assistant-form">
+        <input id="assistant-question" name="question" aria-label="Your question" placeholder="Ask a product question…" maxlength="1000" required autocomplete="off">
+        <button type="submit" aria-label="Send question">&#8593;</button>
+      </form>
+      <p class="assistant-note">Local product guide</p>
+    </section>
+    <button type="button" class="assistant-toggle" aria-label="Open product assistant" aria-expanded="false" aria-controls="assistant-panel">
+      <svg class="assistant-wheel" viewBox="0 0 64 64" aria-hidden="true" fill="none">
+        <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3"/>
+        <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M32 8v48M8 32h48M15 15l34 34M15 49l34-34M23 10l18 44M10 23l44 18M10 41l44-18M23 54l18-44" stroke="currentColor" stroke-width="1.15"/>
+        <circle cx="32" cy="32" r="4" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+  <script src="assets/js/assistant.js" defer></script>
+  <script src="assets/js/script.js?v=particle-image-1" defer></script>
+  <script src="assets/js/tilted-tiles.js?v=2" defer></script>
+  <script src="assets/js/masked-heading.js?v=observer-fix" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
 </body>
 </html>
